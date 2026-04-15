@@ -12,7 +12,7 @@ Open-source implementation of the synthetic power curve methodology published in
 > *Generating Synthetic Power Curves from Real Turbine Data: A Scalable Approach Based on Specific Power Density.*  
 > 24th Wind & Solar Integration Workshop, Berlin, Germany.  
 > DOI: [10.1049/icp.2025.4350](https://doi.org/10.1049/icp.2025.4350)  
-> 📄 Preprint available on [ResearchGate](https://www.researchgate.net/profile/Christoph-Zink-2/publication/401503312_Generating_synthetic_power_curves_from_real_turbine_data_a_scalable_approach_based_on_specific_power_density/links/69a851cbceb31f79ab2342e4/Generating-synthetic-power-curves-from-real-turbine-data-a-scalable-approach-based-on-specific-power-density.pdf)
+> Preprint available on [ResearchGate](https://www.researchgate.net/profile/Christoph-Zink-2/publication/401503312_Generating_synthetic_power_curves_from_real_turbine_data_a_scalable_approach_based_on_specific_power_density/links/69a851cbceb31f79ab2342e4/Generating-synthetic-power-curves-from-real-turbine-data-a-scalable-approach-based-on-specific-power-density.pdf)
 
 ---
 
@@ -22,14 +22,21 @@ This tool generates synthetic wind turbine power curves from minimal input param
 It is designed as a building block for energy system modelling workflows — in particular
 for direct integration into [PyPSA](https://pypsa.org/)-based power system models.
 
-The methodology is based on 509 quality-filtered real turbine power curves and achieves:
+This open-source version implements the **global data-driven approach** from the paper.
+It operates on pre-computed reference curves (`Reference_powercurves_160_460w_m2.xlsx`) derived from
+509 quality-filtered real turbine power curves. The underlying raw turbine data cannot
+be redistributed due to licensing restrictions.
+
+The global methodology achieves:
 
 | Method | RMSE |
 |---|---|
-| **This tool (global)** | **2.14 %** |
+| **This tool (global, data-driven)** | **2.14 %** |
 | Saint-Drenan (physical) | 2.37 % |
 | Sørensen / PyWake (physical) | 4.56 % |
-| **This tool (manufacturer-specific)** | **up to 1.27 %** |
+
+> The manufacturer-specific variant described in the paper (RMSE up to 1.27 %) requires
+> proprietary training data and is not part of this open-source release.
 
 ---
 
