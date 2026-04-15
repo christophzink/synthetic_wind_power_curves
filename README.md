@@ -1,4 +1,4 @@
-# Power Curve Pipeline — Open Source
+# Synthetic windpower curves — Open Source
 
 [![Paper](https://img.shields.io/badge/DOI-10.1049%2Ficp.2025.4350-blue)](https://doi.org/10.1049/icp.2025.4350)
 [![Conference](https://img.shields.io/badge/Wind%20%26%20Solar%20Integration%20Workshop-Berlin%202025-green)](https://www.windintegrationworkshop.org/)
