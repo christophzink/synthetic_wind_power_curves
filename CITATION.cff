@@ -1,0 +1,65 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite both the software and the paper below."
+
+title: "Power Curve Pipeline — Open Source"
+version: 1.0.0
+date-released: 2025
+
+authors:
+  - family-names: Zink
+
+    given-names: Christoph
+    affiliation: "Fraunhofer IEE"
+    email: Christoph.Zink@iee.fraunhofer.de
+  - family-names: Häckner
+
+    given-names: Benedikt
+    affiliation: "Fraunhofer IEE"
+  - family-names: Basse
+
+    given-names: Alexander
+    affiliation: "Fraunhofer IEE"
+  - family-names: Süllner
+
+    given-names: Tim Martin
+    affiliation: "Fraunhofer IEE"
+  - family-names: Geiger
+
+    given-names: David
+    affiliation: "Fraunhofer IEE"
+  - family-names: Knorr
+
+    given-names: Kaspar
+    affiliation: "Fraunhofer IEE"
+
+repository-code: "https://github.com/christophzink/synthetic_wind_power"
+license: MIT
+
+preferred-citation:
+  type: conference-paper
+  title: "Generating Synthetic Power Curves from Real Turbine Data: A Scalable Approach Based on Specific Power Density"
+  authors:
+    - family-names: Zink
+
+      given-names: Christoph
+    - family-names: Häckner
+
+      given-names: Benedikt
+    - family-names: Basse
+
+      given-names: Alexander
+    - family-names: Süllner
+
+      given-names: Tim Martin
+    - family-names: Geiger
+
+      given-names: David
+    - family-names: Knorr
+
+      given-names: Kaspar
+  year: 2025
+  conference:
+    name: "24th Wind & Solar Integration Workshop"
+    city: Berlin
+    country: DE
+  doi: 10.1049/icp.2025.4350
