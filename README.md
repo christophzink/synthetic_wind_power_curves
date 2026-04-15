@@ -1,6 +1,7 @@
-# Synthetic windpower curves — Open Source
+# Power Curve Pipeline — Open Source
 
 [![Paper](https://img.shields.io/badge/DOI-10.1049%2Ficp.2025.4350-blue)](https://doi.org/10.1049/icp.2025.4350)
+[![Preprint](https://img.shields.io/badge/Preprint-ResearchGate-00CCBB)](https://www.researchgate.net/profile/Christoph-Zink-2/publication/401503312_Generating_synthetic_power_curves_from_real_turbine_data_a_scalable_approach_based_on_specific_power_density/links/69a851cbceb31f79ab2342e4/Generating-synthetic-power-curves-from-real-turbine-data-a-scalable-approach-based-on-specific-power-density.pdf)
 [![Conference](https://img.shields.io/badge/Wind%20%26%20Solar%20Integration%20Workshop-Berlin%202025-green)](https://www.windintegrationworkshop.org/)
 [![Python](https://img.shields.io/badge/Python-3.8%2B-yellow)](https://www.python.org/)
 [![License](https://img.shields.io/badge/License-MIT-lightgrey)](LICENSE)
@@ -10,14 +11,15 @@ Open-source implementation of the synthetic power curve methodology published in
 > **Zink, C., Häckner, B., Basse, A., Süllner, T. M., Geiger, D., & Knorr, K. (2025).**  
 > *Generating Synthetic Power Curves from Real Turbine Data: A Scalable Approach Based on Specific Power Density.*  
 > 24th Wind & Solar Integration Workshop, Berlin, Germany.  
-> DOI: [10.1049/icp.2025.4350](https://doi.org/10.1049/icp.2025.4350)
+> DOI: [10.1049/icp.2025.4350](https://doi.org/10.1049/icp.2025.4350)  
+> 📄 Preprint available on [ResearchGate](https://www.researchgate.net/profile/Christoph-Zink-2/publication/401503312_Generating_synthetic_power_curves_from_real_turbine_data_a_scalable_approach_based_on_specific_power_density/links/69a851cbceb31f79ab2342e4/Generating-synthetic-power-curves-from-real-turbine-data-a-scalable-approach-based-on-specific-power-density.pdf)
 
 ---
 
 ## Overview
 
 This tool generates synthetic wind turbine power curves from minimal input parameters.
-It is designed as a building block for energy system modelling workflows — in particular
+It is designed as a building block for energy system modelling workflows â€” in particular
 for direct integration into [PyPSA](https://pypsa.org/)-based power system models.
 
 The methodology is based on 509 quality-filtered real turbine power curves and achieves:
@@ -26,7 +28,7 @@ The methodology is based on 509 quality-filtered real turbine power curves and a
 |---|---|
 | **This tool (global)** | **2.14 %** |
 | Saint-Drenan (physical) | 2.37 % |
-| Sørensen / PyWake (physical) | 4.56 % |
+| SÃ¸rensen / PyWake (physical) | 4.56 % |
 | **This tool (manufacturer-specific)** | **up to 1.27 %** |
 
 ---
@@ -35,10 +37,10 @@ The methodology is based on 509 quality-filtered real turbine power curves and a
 
 The approach follows a two-stage pipeline:
 
-1. **Reference selection** — weighted average of similar real power curves
+1. **Reference selection** â€” weighted average of similar real power curves
 
    within a specific power density interval (Gaussian weighting)
-2. **Physical scaling** — wind speed rescaling via specific power density:
+2. **Physical scaling** â€” wind speed rescaling via specific power density:
 
 $$v_a = v_b \cdot \sqrt[3]{\frac{P_{\text{spec},a}}{P_{\text{spec},b}}}$$
 
@@ -47,21 +49,21 @@ $$v_a = v_b \cdot \sqrt[3]{\frac{P_{\text{spec},a}}{P_{\text{spec},b}}}$$
 ## Input
 
 Either:
-- `specific_power_wpm2` — specific power density [W/m²]
+- `specific_power_wpm2` â€” specific power density [W/mÂ²]
 
 Or:
-- `rated_power_mw` — rated power [MW]
-- `rotor_diameter_m` — rotor diameter [m]
+- `rated_power_mw` â€” rated power [MW]
+- `rotor_diameter_m` â€” rotor diameter [m]
 
 Optional:
-- `hub_height_m` — hub height [m]
+- `hub_height_m` â€” hub height [m]
 
 ---
 
 ## Output
 
-- `power_curve.xlsx` — normalised power curve as Excel file
-- `power_curve.yaml` — normalised power curve in YAML format (PyPSA-ready)
+- `power_curve.xlsx` â€” normalised power curve as Excel file
+- `power_curve.yaml` â€” normalised power curve in YAML format (PyPSA-ready)
 
 ---
 
