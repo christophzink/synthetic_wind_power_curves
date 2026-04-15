@@ -19,7 +19,7 @@ Open-source implementation of the synthetic power curve methodology published in
 ## Overview
 
 This tool generates synthetic wind turbine power curves from minimal input parameters.
-It is designed as a building block for energy system modelling workflows â€” in particular
+It is designed as a building block for energy system modelling workflows — in particular
 for direct integration into [PyPSA](https://pypsa.org/)-based power system models.
 
 The methodology is based on 509 quality-filtered real turbine power curves and achieves:
@@ -28,7 +28,7 @@ The methodology is based on 509 quality-filtered real turbine power curves and a
 |---|---|
 | **This tool (global)** | **2.14 %** |
 | Saint-Drenan (physical) | 2.37 % |
-| SÃ¸rensen / PyWake (physical) | 4.56 % |
+| Sørensen / PyWake (physical) | 4.56 % |
 | **This tool (manufacturer-specific)** | **up to 1.27 %** |
 
 ---
@@ -37,10 +37,10 @@ The methodology is based on 509 quality-filtered real turbine power curves and a
 
 The approach follows a two-stage pipeline:
 
-1. **Reference selection** â€” weighted average of similar real power curves
+1. **Reference selection** — weighted average of similar real power curves
 
    within a specific power density interval (Gaussian weighting)
-2. **Physical scaling** â€” wind speed rescaling via specific power density:
+2. **Physical scaling** — wind speed rescaling via specific power density:
 
 $$v_a = v_b \cdot \sqrt[3]{\frac{P_{\text{spec},a}}{P_{\text{spec},b}}}$$
 
@@ -49,21 +49,21 @@ $$v_a = v_b \cdot \sqrt[3]{\frac{P_{\text{spec},a}}{P_{\text{spec},b}}}$$
 ## Input
 
 Either:
-- `specific_power_wpm2` â€” specific power density [W/mÂ²]
+- `specific_power_wpm2` — specific power density [W/m²]
 
 Or:
-- `rated_power_mw` â€” rated power [MW]
-- `rotor_diameter_m` â€” rotor diameter [m]
+- `rated_power_mw` — rated power [MW]
+- `rotor_diameter_m` — rotor diameter [m]
 
 Optional:
-- `hub_height_m` â€” hub height [m]
+- `hub_height_m` — hub height [m]
 
 ---
 
 ## Output
 
-- `power_curve.xlsx` â€” normalised power curve as Excel file
-- `power_curve.yaml` â€” normalised power curve in YAML format (PyPSA-ready)
+- `power_curve.xlsx` — normalised power curve as Excel file
+- `power_curve.yaml` — normalised power curve in YAML format (PyPSA-ready)
 
 ---
 
