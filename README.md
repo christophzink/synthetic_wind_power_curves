@@ -1,64 +1,81 @@
-# Power Curve Pipeline Open Source
+# Power Curve Pipeline — Open Source
 
-This directory contains the reduced open-source version of the power-curve generator.
+[![Paper](https://img.shields.io/badge/DOI-10.1049%2Ficp.2025.4350-blue)](https://doi.org/10.1049/icp.2025.4350)
+[![Conference](https://img.shields.io/badge/Wind%20%26%20Solar%20Integration%20Workshop-Berlin%202025-green)](https://www.windintegrationworkshop.org/)
+[![Python](https://img.shields.io/badge/Python-3.8%2B-yellow)](https://www.python.org/)
+[![License](https://img.shields.io/badge/License-MIT-lightgrey)](LICENSE)
 
-## Purpose
+Open-source implementation of the synthetic power curve methodology published in:
 
-- The starting point is an existing reference Excel file with reference power curves.
-- Input is either `specific_power_wpm2` or the combination of `rated_power_mw` and `rotor_diameter_m`.
-- The tool generates the final power curve as Excel and YAML in the same format as before.
+> **Zink, C., Häckner, B., Basse, A., Süllner, T. M., Geiger, D., & Knorr, K. (2025).**  
+> *Generating Synthetic Power Curves from Real Turbine Data: A Scalable Approach Based on Specific Power Density.*  
+> 24th Wind & Solar Integration Workshop, Berlin, Germany.  
+> DOI: [10.1049/icp.2025.4350](https://doi.org/10.1049/icp.2025.4350)
 
-## Included Input
+---
 
-- `Referenzkennlinien.xlsx` is the currently copied reference file from the existing pipeline.
-- The script expects the reference file to contain a matrix with `P_spec_Wpm2`, `Cutoff_Speed_ms`, and columns named `P_norm_v...`.
-- If no sheet is specified, the script prefers a sheet that contains cutoff information and the reference matrix.
+## Overview
+
+This tool generates synthetic wind turbine power curves from minimal input parameters.
+It is designed as a building block for energy system modelling workflows — in particular
+for direct integration into [PyPSA](https://pypsa.org/)-based power system models.
+
+The methodology is based on 509 quality-filtered real turbine power curves and achieves:
+
+| Method | RMSE |
+|---|---|
+| **This tool (global)** | **2.14 %** |
+| Saint-Drenan (physical) | 2.37 % |
+| Sørensen / PyWake (physical) | 4.56 % |
+| **This tool (manufacturer-specific)** | **up to 1.27 %** |
+
+---
+
+## Method Summary
+
+The approach follows a two-stage pipeline:
+
+1. **Reference selection** — weighted average of similar real power curves
+
+   within a specific power density interval (Gaussian weighting)
+2. **Physical scaling** — wind speed rescaling via specific power density:
+
+$$v_a = v_b \cdot \sqrt[3]{\frac{P_{\text{spec},a}}{P_{\text{spec},b}}}$$
+
+---
+
+## Input
+
+Either:
+- `specific_power_wpm2` — specific power density [W/m²]
+
+Or:
+- `rated_power_mw` — rated power [MW]
+- `rotor_diameter_m` — rotor diameter [m]
+
+Optional:
+- `hub_height_m` — hub height [m]
+
+---
+
+## Output
+
+- `power_curve.xlsx` — normalised power curve as Excel file
+- `power_curve.yaml` — normalised power curve in YAML format (PyPSA-ready)
+
+---
 
 ## Usage
 
-The tool is intended for direct use through the configuration block at the top of [c:/Datenordner/Hauptprojekte/Kennlinien_Tool/Kennlinien_pipeline_opensource/kennlinien_pipeline_opensource.py](c:/Datenordner/Hauptprojekte/Kennlinien_Tool/Kennlinien_pipeline_opensource/kennlinien_pipeline_opensource.py).
+### Default (configuration block at top of script)
 
-At the top of the script you define directly:
+Edit the configuration block in `kennlinien_pipeline_opensource.py`:
 
-- `reference_file`
-- `reference_sheet_name`
-- `output_dir`
-- `output_filename`
-- `hub_height_m`
-- `save_excel`
-- either `specific_power_wpm2`
-- or `rated_power_mw` plus `rotor_diameter_m`
-
-Default use case:
-
-```powershell
-python kennlinien_pipeline_opensource.py
-```
-
-Example for direct specific power input in the top configuration block:
-
-- `specific_power_wpm2 = 300.0`
-- `rated_power_mw = None`
-- `rotor_diameter_m = None`
-
-Optional CLI usage is still available. To use it, set `--use-cli`.
-
-Example with direct specific power via CLI:
-
-```powershell
-python kennlinien_pipeline_opensource.py --use-cli --specific-power-wpm2 300 --hub-height-m 155
-```
-
-Example with rated power and rotor diameter:
-
-```powershell
-python kennlinien_pipeline_opensource.py --use-cli --rated-power-mw 8 --rotor-diameter-m 170 --hub-height-m 155
-```
-
-Optional arguments:
-
-- `--reference-file` for a different reference Excel file or CSV
-- `--reference-sheet` for a specific sheet in the Excel file
-- `--output-dir` for a different output directory
-- `--output-filename` for a fixed Excel file name
-- `--skip-excel` if only the YAML file should be generated
+```python
+specific_power_wpm2  = 300.0
+rated_power_mw       = None
+rotor_diameter_m     = None
+hub_height_m         = 155
+output_dir           = "./output"
+output_filename      = "power_curve"
+save_excel           = True
