@@ -1,4 +1,4 @@
-# Power Curve Pipeline — Open Source
+# Synthetic Windpower Curves — Open Source
 
 [![Paper](https://img.shields.io/badge/DOI-10.1049%2Ficp.2025.4350-blue)](https://doi.org/10.1049/icp.2025.4350)
 [![Preprint](https://img.shields.io/badge/Preprint-ResearchGate-00CCBB)](https://www.researchgate.net/profile/Christoph-Zink-2/publication/401503312_Generating_synthetic_power_curves_from_real_turbine_data_a_scalable_approach_based_on_specific_power_density/links/69a851cbceb31f79ab2342e4/Generating-synthetic-power-curves-from-real-turbine-data-a-scalable-approach-based-on-specific-power-density.pdf)
