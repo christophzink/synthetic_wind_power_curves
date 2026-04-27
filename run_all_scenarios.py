@@ -12,7 +12,7 @@ REFERENCE_FILE = "Reference_powercurves_160_460w_m2.xlsx"
 OUTPUT_DIR = "outputs/kennlinien"
 
 
-START_YEAR = 2010
+START_YEAR = 2030
 END_YEAR = 2050
 
 
@@ -34,6 +34,8 @@ def main() -> None:
         result = tool.create_explicit_curve(
             rated_power_mw=float(row["rated_power_mw"]),
             rotor_diameter_m=float(row["rotor_diameter_m"]),
+            year=int(row["year"]),
+            category=str(row["category"]),
         )
         print(f"  -> specific power: {result['specific_power_wpm2']:.1f} W/m²  "
               f"nearest ref: {result['nearest_reference_wpm2']:.0f} W/m²  "

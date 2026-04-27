@@ -83,12 +83,16 @@ class OpenSourceKennlinienTool:
         return f"zink_et_al_{specific_power_wpm2:.0f}_w_m2"
 
     def build_yaml_curve_name(self, specs: dict[str, Any]) -> str:
+        year = specs.get("year")
+        category = specs.get("category")
+        prefix = f"{year}_{category}_" if year is not None and category is not None else ""
+
         if specs["rated_power_mw"] is None:
             specific_power_token = self.format_name_number(specs["specific_power_wpm2"], digits=0)
-            return f"synthetic_powercurve_{specific_power_token}_w_m2_norm_zink"
+            return f"synthetic_powercurve_{prefix}{specific_power_token}_w_m2_norm_zink"
 
         rated_power_token = self.format_name_number(specs["rated_power_mw"], digits=3)
-        return f"synthetic_powercurve_{rated_power_token}_mw_zink"
+        return f"synthetic_powercurve_{prefix}{rated_power_token}_mw_zink"
 
     def build_yaml_output_filename(self, result: dict[str, Any]) -> Path:
         specs = self.resolve_turbine_specs(result)
@@ -287,6 +291,8 @@ class OpenSourceKennlinienTool:
             "rated_power_mw": None if rated_power_mw is None else float(rated_power_mw),
             "rotor_diameter_m": None if rotor_diameter_m is None else float(rotor_diameter_m),
             "hub_height_m": self.hub_height_m,
+            "year": result.get("year"),
+            "category": result.get("category"),
         }
         specs["name"] = self.build_yaml_curve_name(specs)
         return specs
@@ -409,6 +415,8 @@ class OpenSourceKennlinienTool:
         rotor_diameter_m: Optional[float] = None,
         output_filename: Optional[str | Path] = None,
         save_excel: bool = True,
+        year: Optional[int] = None,
+        category: Optional[str] = None,
     ) -> dict[str, Any]:
         self.ensure_directories()
 
@@ -430,6 +438,10 @@ class OpenSourceKennlinienTool:
 
         result = self.fit_curve_from_nearest_reference(target_specific_power)
         result.update(extra_metadata)
+        if year is not None:
+            result["year"] = year
+        if category is not None:
+            result["category"] = category
 
         output_file = Path(output_filename) if output_filename is not None else self.output_dir / f"{self.build_output_stem(target_specific_power)}.xlsx"
         if not output_file.is_absolute():
