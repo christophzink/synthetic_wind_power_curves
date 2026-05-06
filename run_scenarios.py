@@ -1,6 +1,7 @@
 """Run all turbine scenarios from turbine_scenarios.csv."""
 from __future__ import annotations
 
+import argparse
 from pathlib import Path
 
 import pandas as pd
@@ -12,15 +13,45 @@ REFERENCE_FILE = Path(__file__).parent / "resources/Reference_powercurves_160_46
 OUTPUT_DIR = Path(__file__).parent / "outputs/kennlinien"
 
 
-START_YEAR = 2030
-END_YEAR = 2050
+DEFAULT_START_YEAR = 2030
+DEFAULT_END_YEAR = 2050
 
 
-def main() -> None:
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description="Run synthetic power-curve generation for a year range from resources/turbine_scenarios.csv."
+    )
+    parser.add_argument(
+        "--start-year",
+        type=int,
+        default=DEFAULT_START_YEAR,
+        help=f"First year to include (default: {DEFAULT_START_YEAR}).",
+    )
+    parser.add_argument(
+        "--end-year",
+        type=int,
+        default=DEFAULT_END_YEAR,
+        help=f"Last year to include (default: {DEFAULT_END_YEAR}).",
+    )
+    return parser.parse_args()
+
+
+def main() -> int:
+    args = parse_args()
+    if args.start_year > args.end_year:
+        raise ValueError("--start-year must be smaller than or equal to --end-year.")
+
     scenarios = pd.read_csv(SCENARIOS_CSV)
     scenarios = scenarios[
-        (scenarios["year"] >= START_YEAR) & (scenarios["year"] <= END_YEAR)
+        (scenarios["year"] >= args.start_year) & (scenarios["year"] <= args.end_year)
     ]
+
+    if scenarios.empty:
+        print(f"No scenarios found for years {args.start_year}-{args.end_year}.")
+        return 0
+
+    print(f"Running scenarios for years {args.start_year}-{args.end_year}...")
+
     tool = PowerCurveSynthesisTool(
         reference_file=REFERENCE_FILE,
         output_dir=OUTPUT_DIR,
@@ -42,7 +73,8 @@ def main() -> None:
               f"YAML: {result['yaml_file'].name}")
 
     print("\nAll scenarios done.")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

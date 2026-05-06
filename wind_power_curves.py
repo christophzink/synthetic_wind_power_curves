@@ -12,18 +12,17 @@ import yaml
 
 DEFAULT_CONFIG_FILE = "config.yml"
 
-# Defaults used when keys are missing in config.yml.
-CONFIG_DEFAULTS: dict[str, Any] = {
-    "reference_file": "resources/Reference_powercurves_160_460w_m2.xlsx",
-    "reference_sheet_name": None,
-    "output_dir": "outputs/kennlinien",
-    "output_filename": None,
-    "hub_height_m": 155.0,
-    "save_excel": True,
-    "specific_power_wpm2": None,
-    "rated_power_mw": 5.0,
-    "rotor_diameter_m": 120.0,
-}
+REQUIRED_CONFIG_KEYS: tuple[str, ...] = (
+    "reference_file",
+    "reference_sheet_name",
+    "output_dir",
+    "output_filename",
+    "hub_height_m",
+    "save_excel",
+    "specific_power_wpm2",
+    "rated_power_mw",
+    "rotor_diameter_m",
+)
 
 
 class PowerCurveSynthesisTool:
@@ -478,28 +477,45 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
-def load_yaml_configuration(config_path: Path) -> dict[str, Any]:
+def read_yaml_mapping(config_path: Path) -> dict[str, Any]:
     if not config_path.exists():
         raise FileNotFoundError(f"Configuration file not found: {config_path}")
 
     file_data = yaml.safe_load(config_path.read_text(encoding="utf-8"))
     if file_data is None:
-        file_data = {}
+        return {}
     if not isinstance(file_data, dict):
         raise ValueError(f"Configuration file must contain a mapping at top level: {config_path}")
+    return file_data
 
-    config = dict(CONFIG_DEFAULTS)
-    config.update(file_data)
+
+def load_yaml_configuration(config_path: Path, default_config_path: Path) -> dict[str, Any]:
+    default_config = read_yaml_mapping(default_config_path)
+    config = dict(default_config)
+
+    if config_path != default_config_path:
+        file_data = read_yaml_mapping(config_path)
+        config.update(file_data)
+
+    missing_keys = [key for key in REQUIRED_CONFIG_KEYS if key not in config]
+    if missing_keys:
+        missing = ", ".join(missing_keys)
+        raise ValueError(
+            f"Configuration is missing required keys: {missing}. "
+            f"Provide all keys or inherit from {default_config_path.name}."
+        )
+
     return config
 
 
 def build_runtime_configuration(args: argparse.Namespace) -> dict[str, Any]:
     script_dir = Path(__file__).resolve().parent
+    default_config_path = (script_dir / DEFAULT_CONFIG_FILE).resolve()
     config_file = Path(args.config)
     if not config_file.is_absolute():
         config_file = (script_dir / config_file).resolve()
 
-    config = load_yaml_configuration(config_file)
+    config = load_yaml_configuration(config_file, default_config_path)
 
     if args.skip_excel:
         config["save_excel"] = False

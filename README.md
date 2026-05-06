@@ -116,6 +116,14 @@ Run all scenarios in [Turbine Scenarios.csv](resources/turbine_scenarios.csv):
 python run_scenarios.py
 ```
 
+Run a custom year horizon:
+
+```bash
+python run_scenarios.py --start-year 2025 --end-year 2060
+```
+
+If no year range is provided, the default fallback remains 2030-2050.
+
 ## Output
 
 Generated files are written to `outputs/kennlinien` by default.
