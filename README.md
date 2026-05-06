@@ -3,7 +3,7 @@
 [![Paper](https://img.shields.io/badge/DOI-10.1049%2Ficp.2025.4350-blue)](https://doi.org/10.1049/icp.2025.4350)
 [![Preprint](https://img.shields.io/badge/Preprint-ResearchGate-00CCBB)](https://www.researchgate.net/profile/Christoph-Zink-2/publication/401503312_Generating_synthetic_power_curves_from_real_turbine_data_a_scalable_approach_based_on_specific_power_density/links/69a851cbceb31f79ab2342e4/Generating-synthetic-power-curves-from-real-turbine-data-a-scalable-approach-based-on-specific-power-density.pdf)
 [![Conference](https://img.shields.io/badge/Wind%20%26%20Solar%20Integration%20Workshop-Berlin%202025-green)](https://www.windintegrationworkshop.org/)
-[![Python](https://img.shields.io/badge/Python-3.8%2B-yellow)](https://www.python.org/)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-yellow)](https://www.python.org/)
 [![License](https://img.shields.io/badge/License-MIT-lightgrey)](LICENSE)
 
 Open-source implementation of the synthetic power curve methodology published in:
@@ -59,7 +59,7 @@ pip install -r requirements.txt
 
 ## Configuration
 
-Runtime settings are now stored in `config.yml`.
+Runtime settings are now stored in [config.yml](config.yml).
 
 ```yaml
 reference_file: resources/Reference_powercurves_160_460w_m2.xlsx
@@ -87,30 +87,30 @@ Optional:
 Generate one synthetic curve from config.yml:
 
 ```bash
-python synthetic_wind_power_curves.py
+python wind_power_curves.py
 ```
 
 Use a custom config file:
 
 ```bash
-python synthetic_wind_power_curves.py --config custom_config.yml
+python wind_power_curves.py --config custom_config.yml
 ```
 
 Override config values from CLI (only when using `--use-cli`):
 
 ```bash
-python synthetic_wind_power_curves.py --use-cli --rated-power-mw 7.5 --rotor-diameter-m 170 --hub-height-m 165
+python wind_power_curves.py --use-cli --rated-power-mw 7.5 --rotor-diameter-m 170 --hub-height-m 165
 ```
 
 Skip Excel export and only write YAML:
 
 ```bash
-python synthetic_wind_power_curves.py --use-cli --specific-power-wpm2 300 --skip-excel
+python wind_power_curves.py --use-cli --specific-power-wpm2 300 --skip-excel
 ```
 
 ## Batch Scenarios
 
-Run all scenarios in `resources/turbine_scenarios.csv`:
+Run all scenarios in [Turbine Scenarios.csv](resources/turbine_scenarios.csv):
 
 ```bash
 python run_scenarios.py

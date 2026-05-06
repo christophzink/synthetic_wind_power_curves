@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from synthetic_wind_power_curves import PowerCurveSynthesisTool
+from wind_power_curves import PowerCurveSynthesisTool
 
 SCENARIOS_CSV = Path(__file__).parent / "resources/turbine_scenarios.csv"
 REFERENCE_FILE = Path(__file__).parent / "resources/Reference_powercurves_160_460w_m2.xlsx"
