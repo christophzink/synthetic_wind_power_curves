@@ -116,6 +116,15 @@ Run all scenarios in [Turbine Scenarios.csv](resources/turbine_scenarios.csv):
 python run_scenarios.py
 ```
 
+Scenarios that are outside the reference matrix range are skipped and reported.
+An upfront pre-check lists all out-of-range scenarios before generation starts.
+
+To stop on the first failed scenario, use strict mode:
+
+```bash
+python run_scenarios.py --fail-fast
+```
+
 Run a custom year horizon:
 
 ```bash
