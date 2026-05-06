@@ -5,11 +5,11 @@ from pathlib import Path
 
 import pandas as pd
 
-from synthetic_wind_power_curves import OpenSourceKennlinienTool
+from synthetic_wind_power_curves import PowerCurveSynthesisTool
 
-SCENARIOS_CSV = Path(__file__).parent / "turbine_scenarios.csv"
-REFERENCE_FILE = "Reference_powercurves_160_460w_m2.xlsx"
-OUTPUT_DIR = "outputs/kennlinien"
+SCENARIOS_CSV = Path(__file__).parent / "resources/turbine_scenarios.csv"
+REFERENCE_FILE = Path(__file__).parent / "resources/Reference_powercurves_160_460w_m2.xlsx"
+OUTPUT_DIR = Path(__file__).parent / "outputs/kennlinien"
 
 
 START_YEAR = 2030
@@ -21,7 +21,7 @@ def main() -> None:
     scenarios = scenarios[
         (scenarios["year"] >= START_YEAR) & (scenarios["year"] <= END_YEAR)
     ]
-    tool = OpenSourceKennlinienTool(
+    tool = PowerCurveSynthesisTool(
         reference_file=REFERENCE_FILE,
         output_dir=OUTPUT_DIR,
     )

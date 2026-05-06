@@ -7,30 +7,34 @@ date-released: 2025
 
 authors:
   - family-names: Zink
-
     given-names: Christoph
     affiliation: "Fraunhofer IEE"
     email: Christoph.Zink@iee.fraunhofer.de
-  - family-names: Häckner
 
+  - family-names: Häckner
     given-names: Benedikt
     affiliation: "Fraunhofer IEE"
-  - family-names: Basse
+    email: benedikt.haeckner@iee.fraunhofer.de
 
+  - family-names: Basse
     given-names: Alexander
     affiliation: "Fraunhofer IEE"
-  - family-names: Süllner
+    email: alexander.basse@iee.fraunhofer.de
 
+  - family-names: Süllner
     given-names: Tim Martin
     affiliation: "Fraunhofer IEE"
-  - family-names: Geiger
+    email: tim.martin.suellner@iee.fraunhofer.de
 
+  - family-names: Geiger
     given-names: David
     affiliation: "Fraunhofer IEE"
-  - family-names: Knorr
+    email: david.geiger@iee.fraunhofer.de
 
+  - family-names: Knorr
     given-names: Kaspar
     affiliation: "Fraunhofer IEE"
+    email: kaspar.knorr@iee.fraunhofer.de
 
 repository-code: "https://github.com/christophzink/synthetic_wind_power"
 license: MIT
@@ -40,22 +44,21 @@ preferred-citation:
   title: "Generating Synthetic Power Curves from Real Turbine Data: A Scalable Approach Based on Specific Power Density"
   authors:
     - family-names: Zink
-
       given-names: Christoph
+
     - family-names: Häckner
-
       given-names: Benedikt
+
     - family-names: Basse
-
       given-names: Alexander
+
     - family-names: Süllner
-
       given-names: Tim Martin
+      
     - family-names: Geiger
-
       given-names: David
-    - family-names: Knorr
 
+    - family-names: Knorr
       given-names: Kaspar
   year: 2025
   conference:

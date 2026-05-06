@@ -1,0 +1,9 @@
+reference_file: resources/Reference_powercurves_160_460w_m2.xlsx
+reference_sheet_name: null
+output_dir: outputs/kennlinien
+output_filename: null
+hub_height_m: 155.0
+save_excel: true
+specific_power_wpm2: null
+rated_power_mw: 5.0
+rotor_diameter_m: 120.0

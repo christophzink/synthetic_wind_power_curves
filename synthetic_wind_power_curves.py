@@ -7,12 +7,14 @@ from typing import Any, Optional
 
 import numpy as np
 import pandas as pd
+import yaml
 
 
-# Standalone configuration for direct tool usage inside this script.
-# Set either specific_power_wpm2 OR rated_power_mw plus rotor_diameter_m.
-TOOL_CONFIGURATION: dict[str, Any] = {
-    "reference_file": "Reference_powercurves_160_460w_m2.xlsx",
+DEFAULT_CONFIG_FILE = "config.yml"
+
+# Defaults used when keys are missing in config.yml.
+CONFIG_DEFAULTS: dict[str, Any] = {
+    "reference_file": "resources/Reference_powercurves_160_460w_m2.xlsx",
     "reference_sheet_name": None,
     "output_dir": "outputs/kennlinien",
     "output_filename": None,
@@ -24,7 +26,7 @@ TOOL_CONFIGURATION: dict[str, Any] = {
 }
 
 
-class OpenSourceKennlinienTool:
+class PowerCurveSynthesisTool:
     def __init__(
         self,
         reference_file: Optional[Path | str] = None,
@@ -35,7 +37,7 @@ class OpenSourceKennlinienTool:
         self.script_file = Path(__file__).resolve()
         self.pipeline_dir = self.script_file.parent
 
-        self.reference_file = self.pipeline_dir / "Reference_powercurves_160_460w_m2.xlsx" if reference_file is None else Path(reference_file)
+        self.reference_file = self.pipeline_dir / "resources/Reference_powercurves_160_460w_m2.xlsx" if reference_file is None else Path(reference_file)
         if not self.reference_file.is_absolute():
             self.reference_file = (self.pipeline_dir / self.reference_file).resolve()
 
@@ -462,38 +464,63 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Generate a synthetic wind turbine power curve from a reference Excel file and export YAML in the same format as the existing pipeline."
     )
-    parser.add_argument("--reference-file", default="Referenzkennlinien.xlsx", help="Path to the reference Excel file or reference matrix CSV.")
+    parser.add_argument("--config", default=DEFAULT_CONFIG_FILE, help="Path to the YAML configuration file.")
+    parser.add_argument("--reference-file", default=None, help="Path to the reference Excel file or reference matrix CSV.")
     parser.add_argument("--reference-sheet", default=None, help="Optional sheet name inside the reference Excel file.")
     parser.add_argument("--specific-power-wpm2", type=float, default=None, help="Direct specific power input in W/m2.")
     parser.add_argument("--rated-power-mw", type=float, default=None, help="Rated power in MW.")
     parser.add_argument("--rotor-diameter-m", type=float, default=None, help="Rotor diameter in m.")
     parser.add_argument("--hub-height-m", type=float, default=None, help="Optional hub height for the YAML output in m.")
-    parser.add_argument("--output-dir", default="outputs/kennlinien", help="Output directory for Excel and YAML files.")
+    parser.add_argument("--output-dir", default=None, help="Output directory for Excel and YAML files.")
     parser.add_argument("--output-filename", default=None, help="Optional file name for the Excel output.")
     parser.add_argument("--skip-excel", action="store_true", help="Generate only YAML and skip writing the Excel power curve file.")
-    parser.add_argument("--use-cli", action="store_true", help="Actively use CLI values instead of the configuration block at the top of the script.")
+    parser.add_argument("--use-cli", action="store_true", help="Use CLI values to override the loaded config.yml settings.")
     return parser.parse_args()
 
 
+def load_yaml_configuration(config_path: Path) -> dict[str, Any]:
+    if not config_path.exists():
+        raise FileNotFoundError(f"Configuration file not found: {config_path}")
+
+    file_data = yaml.safe_load(config_path.read_text(encoding="utf-8"))
+    if file_data is None:
+        file_data = {}
+    if not isinstance(file_data, dict):
+        raise ValueError(f"Configuration file must contain a mapping at top level: {config_path}")
+
+    config = dict(CONFIG_DEFAULTS)
+    config.update(file_data)
+    return config
+
+
 def build_runtime_configuration(args: argparse.Namespace) -> dict[str, Any]:
-    config = dict(TOOL_CONFIGURATION)
+    script_dir = Path(__file__).resolve().parent
+    config_file = Path(args.config)
+    if not config_file.is_absolute():
+        config_file = (script_dir / config_file).resolve()
+
+    config = load_yaml_configuration(config_file)
 
     if not args.use_cli:
         return config
 
-    config.update(
-        {
-            "reference_file": args.reference_file,
-            "reference_sheet_name": args.reference_sheet,
-            "output_dir": args.output_dir,
-            "output_filename": args.output_filename,
-            "hub_height_m": args.hub_height_m,
-            "save_excel": not args.skip_excel,
-            "specific_power_wpm2": args.specific_power_wpm2,
-            "rated_power_mw": args.rated_power_mw,
-            "rotor_diameter_m": args.rotor_diameter_m,
-        }
-    )
+    cli_overrides: dict[str, Any] = {
+        "reference_file": args.reference_file,
+        "reference_sheet_name": args.reference_sheet,
+        "output_dir": args.output_dir,
+        "output_filename": args.output_filename,
+        "hub_height_m": args.hub_height_m,
+        "specific_power_wpm2": args.specific_power_wpm2,
+        "rated_power_mw": args.rated_power_mw,
+        "rotor_diameter_m": args.rotor_diameter_m,
+    }
+    for key, value in cli_overrides.items():
+        if value is not None:
+            config[key] = value
+
+    if args.skip_excel:
+        config["save_excel"] = False
+
     return config
 
 
@@ -501,7 +528,7 @@ def main() -> int:
     args = parse_args()
     config = build_runtime_configuration(args)
 
-    tool = OpenSourceKennlinienTool(
+    tool = PowerCurveSynthesisTool(
         reference_file=config["reference_file"],
         reference_sheet_name=config["reference_sheet_name"],
         output_dir=config["output_dir"],

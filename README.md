@@ -1,4 +1,4 @@
-# Synthetic Windpower Curves — Open Source
+# Synthetic Wind Power Curves - Open Source
 
 [![Paper](https://img.shields.io/badge/DOI-10.1049%2Ficp.2025.4350-blue)](https://doi.org/10.1049/icp.2025.4350)
 [![Preprint](https://img.shields.io/badge/Preprint-ResearchGate-00CCBB)](https://www.researchgate.net/profile/Christoph-Zink-2/publication/401503312_Generating_synthetic_power_curves_from_real_turbine_data_a_scalable_approach_based_on_specific_power_density/links/69a851cbceb31f79ab2342e4/Generating-synthetic-power-curves-from-real-turbine-data-a-scalable-approach-based-on-specific-power-density.pdf)
@@ -51,40 +51,78 @@ The approach follows a two-stage pipeline:
 
 $$v_a = v_b \cdot \sqrt[3]{\frac{P_{\text{spec},a}}{P_{\text{spec},b}}}$$
 
----
+## Installation
 
-## Input
+```bash
+pip install -r requirements.txt
+```
 
-Either:
-- `specific_power_wpm2` — specific power density [W/m²]
+## Configuration
 
-Or:
-- `rated_power_mw` — rated power [MW]
-- `rotor_diameter_m` — rotor diameter [m]
+Runtime settings are now stored in `config.yml`.
+
+```yaml
+reference_file: resources/Reference_powercurves_160_460w_m2.xlsx
+reference_sheet_name: null
+output_dir: outputs/kennlinien
+output_filename: null
+hub_height_m: 155.0
+save_excel: true
+specific_power_wpm2: null
+rated_power_mw: 5.0
+rotor_diameter_m: 120.0
+```
+
+Input options:
+- Either `specific_power_wpm2`
+- Or `rated_power_mw` plus `rotor_diameter_m`
 
 Optional:
-- `hub_height_m` — hub height [m]
-
----
-
-## Output
-
-- `power_curve.xlsx` — normalised power curve as Excel file
-- `power_curve.yaml` — normalised power curve in YAML format (PyPSA-ready)
-
----
+- `hub_height_m`
+- `reference_sheet_name`
+- `output_filename`
 
 ## Usage
 
-### Default (configuration block at top of script)
+Generate one synthetic curve from config.yml:
 
-Edit the configuration block in `kennlinien_pipeline_opensource.py`:
+```bash
+python synthetic_wind_power_curves.py
+```
 
-```python
-specific_power_wpm2  = 300.0
-rated_power_mw       = None
-rotor_diameter_m     = None
-hub_height_m         = 155
-output_dir           = "./output"
-output_filename      = "power_curve"
-save_excel           = True
+Use a custom config file:
+
+```bash
+python synthetic_wind_power_curves.py --config custom_config.yml
+```
+
+Override config values from CLI (only when using `--use-cli`):
+
+```bash
+python synthetic_wind_power_curves.py --use-cli --rated-power-mw 7.5 --rotor-diameter-m 170 --hub-height-m 165
+```
+
+Skip Excel export and only write YAML:
+
+```bash
+python synthetic_wind_power_curves.py --use-cli --specific-power-wpm2 300 --skip-excel
+```
+
+## Batch Scenarios
+
+Run all scenarios in `resources/turbine_scenarios.csv`:
+
+```bash
+python run_scenarios.py
+```
+
+## Output
+
+Generated files are written to `outputs/kennlinien` by default.
+
+- YAML: `synthetic_powercurve_<...>.yaml`
+- Excel (optional): `zink_et_al_<specific_power>_w_m2.xlsx`
+
+## License
+
+MIT License. See [LICENSE](LICENSE).
