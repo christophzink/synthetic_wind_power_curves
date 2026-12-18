@@ -141,6 +141,9 @@ Generated files are written to `outputs/kennlinien` by default.
 - Excel (optional): `zink_et_al_<specific_power>_w_m2.xlsx`
 
 ## License
+
+MIT License. See [LICENSE](LICENSE).
+
 ## Scientific Attribution
 
 If this software or its methodology is used in scientific publications, research projects, or other academic work, please cite the original publication:
@@ -149,4 +152,3 @@ Zink, C., Häckner, B., Basse, A., Süllner, T. M., Geiger, D., & Knorr, K. (202
 *Generating Synthetic Power Curves from Real Turbine Data: A Scalable Approach Based on Specific Power Density.*
 24th Wind & Solar Integration Workshop, Berlin, Germany.
 https://doi.org/10.1049/icp.2025.4350
-MIT License. See [LICENSE](LICENSE).
